@@ -2,14 +2,13 @@
 
 Verificação em 04/12/2026:
 
-- Dependências de requirements.txt instaladas com sucesso em ambiente virtual Python 3.14.
-- Importação da aplicação e análise de sintaxe de main.py e verificar.py concluídas.
-- Validações de nome/e-mail, capacidade zero e data que excede UTC representável rejeitaram as entradas.
-- Collection JSON válida, com 22 requisições distintas cobrindo as 22 rotas da aplicação (incluindo redirecionamento da raiz).
-- docker compose config --quiet aprovado.
+- Dependências instaladas, importação da API e análise de sintaxe aprovadas.
+- Collection JSON válida, com 22 requisições distintas cobrindo todas as rotas da aplicação, incluindo a raiz.
+- `docker compose config --quiet` aprovado.
+- Build Docker e inicialização conjunta de FastAPI e MySQL aprovados.
+- Inicialização repetida em projeto Compose isolado com volume MySQL novo: esquema, permissões e rotinas criados automaticamente, API e banco saudáveis.
+- `python3 verificar.py` aprovado nas duas instâncias: CRUD, validações, consultas, relatórios, proteção do histórico, atualização da capacidade, disputa concorrente da última vaga, idempotência, cancelamento e reinscrição.
 
-Não foi possível executar Docker/MySQL: o usuário do ambiente não tem acesso ao socket Docker. A tentativa de liberar o socket causou falha do isolamento do terminal. Portanto o build das imagens, a execução das rotinas SQL e os testes de integração ainda precisam ser executados.
+O workflow `.github/workflows/integracao.yml` repete a inicialização com Docker e os testes de integração no GitHub Actions. Consulte a aba Actions para o resultado de cada execução.
 
-O workflow .github/workflows/integracao.yml executa docker compose up -d --build --wait e python3 verificar.py em ubuntu-latest após publicação. Ele verifica também CRUD, integridade do histórico e capacidade durante atualização. O workflow ainda não foi executado.
-
-O repositório Git foi inicializado localmente. A publicação não foi concluída: a CLI encontrou erro de conexão e o acesso ao GitHub pelo navegador não foi autorizado. O README contém o comando de publicação. O ZIP não inclui a pasta .git.
+A collection teve sua estrutura e cobertura verificadas; a importação pela interface do Insomnia não foi executada neste ambiente.
