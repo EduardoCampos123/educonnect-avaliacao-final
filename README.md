@@ -65,3 +65,5 @@ gh repo create educonnect-avaliacao-final --public --source=. --remote=origin --
 ```
 
 Entregue a URL pública gerada. As credenciais padrão do Compose são somente para avaliação local.
+
+Veja [o registro de validação](docs/validacao.md) para os testes executados e as limitações do ambiente de preparação.
