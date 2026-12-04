@@ -1,0 +1,18 @@
+name: Integração
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Iniciar API e MySQL do zero
+        run: docker compose up -d --build --wait
+      - name: Verificar fluxos e concorrência
+        run: python3 verificar.py
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Encerrar
+        if: always()
+        run: docker compose down -v

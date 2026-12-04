@@ -1,0 +1,439 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-04T12:00:00.000Z",
+  "__export_source": "educonnect",
+  "resources": [
+    {
+      "_id": "wrk_educonnect",
+      "_type": "workspace",
+      "name": "EduConnect",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_educonnect",
+      "_type": "environment",
+      "parentId": "wrk_educonnect",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "participante_id": 1,
+        "evento_id": 1
+      }
+    },
+    {
+      "_id": "fld_Serviço",
+      "_type": "request_group",
+      "parentId": "wrk_educonnect",
+      "name": "Serviço"
+    },
+    {
+      "_id": "req_inicio",
+      "_type": "request",
+      "parentId": "fld_Serviço",
+      "name": "Inicio",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_saude",
+      "_type": "request",
+      "parentId": "fld_Serviço",
+      "name": "Verificar a conexão com o banco",
+      "method": "GET",
+      "url": "{{ _.base_url }}/saude",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "fld_Participantes",
+      "_type": "request_group",
+      "parentId": "wrk_educonnect",
+      "name": "Participantes"
+    },
+    {
+      "_id": "req_listar_participantes",
+      "_type": "request",
+      "parentId": "fld_Participantes",
+      "name": "Listar participantes cadastrados",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_cadastrar_participante",
+      "_type": "request",
+      "parentId": "fld_Participantes",
+      "name": "Cadastrar participante",
+      "method": "POST",
+      "url": "{{ _.base_url }}/participantes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\",\n  \"email\": \"ana@example.com\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": "const data = insomnia.response.json();\nif (data.id) insomnia.environment.set(\"participante_id\", data.id);"
+      },
+      "description": "HTTP esperado: 201. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "fld_Eventos",
+      "_type": "request_group",
+      "parentId": "wrk_educonnect",
+      "name": "Eventos"
+    },
+    {
+      "_id": "req_cadastrar_evento",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Cadastrar evento",
+      "method": "POST",
+      "url": "{{ _.base_url }}/eventos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Workshop de SQL\",\n  \"inicio\": \"2027-02-05T19:00:00-03:00\",\n  \"fim\": \"2027-02-05T20:30:00-03:00\",\n  \"capacidade\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": "const data = insomnia.response.json();\nif (data.id) insomnia.environment.set(\"evento_id\", data.id);"
+      },
+      "description": "HTTP esperado: 201. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_abrir_evento",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Abrir evento",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}/abertura",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 204. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "fld_Inscrições",
+      "_type": "request_group",
+      "parentId": "wrk_educonnect",
+      "name": "Inscrições"
+    },
+    {
+      "_id": "req_confirmar_inscricao",
+      "_type": "request",
+      "parentId": "fld_Inscrições",
+      "name": "Confirmar inscrição",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}/inscricoes/{{ _.participante_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_cancelar_inscricao",
+      "_type": "request",
+      "parentId": "fld_Inscrições",
+      "name": "Cancelar inscrição",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}/inscricoes/{{ _.participante_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 204. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_eventos_disponiveis",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Listar eventos disponíveis",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/disponiveis",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_inscricoes_do_participante",
+      "_type": "request",
+      "parentId": "fld_Inscrições",
+      "name": "Listar inscrições do participante",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_id }}/inscricoes",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_participantes_do_evento",
+      "_type": "request",
+      "parentId": "fld_Inscrições",
+      "name": "Listar participantes confirmados no evento",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}/participantes",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "fld_Relatórios",
+      "_type": "request_group",
+      "parentId": "wrk_educonnect",
+      "name": "Relatórios"
+    },
+    {
+      "_id": "req_ocupacao",
+      "_type": "request",
+      "parentId": "fld_Relatórios",
+      "name": "Consultar confirmações e vagas por evento",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/ocupacao",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_eventos_sem_inscricoes",
+      "_type": "request",
+      "parentId": "fld_Relatórios",
+      "name": "Listar eventos sem inscrições",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos-sem-inscricoes",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_participantes_em_varios_eventos",
+      "_type": "request",
+      "parentId": "fld_Relatórios",
+      "name": "Listar participantes confirmados em vários eventos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/participantes-em-varios-eventos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_eventos_lotados",
+      "_type": "request",
+      "parentId": "fld_Relatórios",
+      "name": "Listar eventos lotados",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos-lotados",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_obter_participante",
+      "_type": "request",
+      "parentId": "fld_Participantes",
+      "name": "Obter participante",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_atualizar_participante",
+      "_type": "request",
+      "parentId": "fld_Participantes",
+      "name": "Atualizar participante",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\",\n  \"email\": \"ana@example.com\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_excluir_participante",
+      "_type": "request",
+      "parentId": "fld_Participantes",
+      "name": "Excluir participante",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 204. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_listar_eventos",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Listar eventos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_obter_evento",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Obter evento",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_atualizar_evento",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Atualizar evento",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Workshop de SQL\",\n  \"inicio\": \"2027-02-05T19:00:00-03:00\",\n  \"fim\": \"2027-02-05T20:30:00-03:00\",\n  \"capacidade\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 200. Consulte o README para a sequência de testes."
+    },
+    {
+      "_id": "req_excluir_evento",
+      "_type": "request",
+      "parentId": "fld_Eventos",
+      "name": "Excluir evento",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "scripts": {
+        "afterResponse": ""
+      },
+      "description": "HTTP esperado: 204. Consulte o README para a sequência de testes."
+    }
+  ]
+}
